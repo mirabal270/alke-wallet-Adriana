@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+  <title>Wallet - Login</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <style>
+    body {
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter email">
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" class="form-control" id="password" placeholder="Enter password">
+      </div>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    const usuarioValido = "admin@wallet.com";
+    const passwordValido = "12345";
+
+    const form = document.getElementById("loginForm");
+    const mensajeDiv = document.getElementById("mensaje");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (email === usuarioValido && password === passwordValido) {
+        mensajeDiv.innerHTML = '<div class="alert alert-success">Inicio de sesión exitoso. Redirigiendo...</div>';
+
+        if (localStorage.getItem("saldo") === null) {
+          localStorage.setItem("saldo", "100000");
+        }
+
+        setTimeout(function () {
+          window.location.href = "menu.html";
+        }, 1500);
+
+      } else {
+        mensajeDiv.innerHTML = '<div class="alert alert-danger">Credenciales incorrectas. Intenta nuevamente.</div>';
+      }
+    });
+  </script>
+</body>
+</html>

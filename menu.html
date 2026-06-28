@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+  <title>Wallet - Menú Principal</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <style>
+    body {
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    #leyenda {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Menú Principal</h2>
+    <div class="form-group">
+      <label for="balance">Dinero en cuenta:</label>
+      <h3 id="balance">$0</h3>
+    </div>
+    <a href="#" id="btnDepositar" class="btn btn-primary">Depositar</a>
+    <a href="#" id="btnEnviar" class="btn btn-primary">Enviar Dinero</a>
+    <a href="#" id="btnMovimientos" class="btn btn-primary">Últimos Movimientos</a>
+
+    <div id="leyenda"></div>
+  </div>
+
+  <script>
+    const balanceEl = document.getElementById("balance");
+    let saldo = localStorage.getItem("saldo");
+
+    if (saldo === null) {
+      saldo = 100000;
+      localStorage.setItem("saldo", saldo);
+    }
+
+    balanceEl.textContent = "$" + Number(saldo).toLocaleString("es-CL");
+
+    const leyendaDiv = document.getElementById("leyenda");
+
+    function redirigirA(nombrePantalla, url) {
+      leyendaDiv.innerHTML = '<div class="alert alert-info">Redirigiendo a ' + nombrePantalla + '...</div>';
+      setTimeout(function () {
+        window.location.href = url;
+      }, 1000);
+    }
+
+    document.getElementById("btnDepositar").addEventListener("click", function (e) {
+      e.preventDefault();
+      redirigirA("Depositar", "deposit.html");
+    });
+
+    document.getElementById("btnEnviar").addEventListener("click", function (e) {
+      e.preventDefault();
+      redirigirA("Enviar Dinero", "sendmoney.html");
+    });
+
+    document.getElementById("btnMovimientos").addEventListener("click", function (e) {
+      e.preventDefault();
+      redirigirA("Últimos Movimientos", "transactions.html");
+    });
+  </script>
+</body>
+</html>

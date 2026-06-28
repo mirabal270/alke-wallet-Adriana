@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+  <title>Wallet - Últimos Movimientos</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <style>
+    body {
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .monto-positivo {
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    .monto-negativo {
+      color: #dc3545;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Últimos Movimientos</h2>
+    <ul id="listaMovimientos" class="list-group"></ul>
+    <a href="menu.html" class="btn btn-secondary" style="margin-top: 15px;">Volver al Menú Principal</a>
+  </div>
+
+  <script>
+    const lista = document.getElementById("listaMovimientos");
+    const movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+
+    if (movimientos.length === 0) {
+      lista.innerHTML = '<li class="list-group-item">No hay movimientos registrados aún.</li>';
+    } else {
+      movimientos.slice().reverse().forEach(function (mov) {
+        const li = document.createElement("li");
+        li.className = "list-group-item";
+
+        const claseMonto = mov.monto >= 0 ? "monto-positivo" : "monto-negativo";
+        const signo = mov.monto >= 0 ? "+" : "";
+
+        li.innerHTML = mov.detalle + ' <span class="' + claseMonto + '">' +
+          signo + '$' + Math.abs(mov.monto).toLocaleString("es-CL") + '</span>' +
+          '<br><small class="text-muted">' + mov.fecha + '</small>';
+
+        lista.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

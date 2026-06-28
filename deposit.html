@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <meta charset="UTF-8">
+  <title>Wallet - Depositar</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <style>
+    body {
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Depositar</h2>
+    <form id="depositForm">
+      <div class="form-group">
+        <label for="depositAmount">Monto a depositar:</label>
+        <input type="number" class="form-control" id="depositAmount" placeholder="Enter amount">
+      </div>
+      <button type="submit" class="btn btn-primary">Realizar depósito</button>
+    </form>
+    <a href="menu.html" class="btn btn-secondary">Volver al Menú Principal</a>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("depositForm");
+    const mensajeDiv = document.getElementById("mensaje");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const montoInput = document.getElementById("depositAmount");
+      const monto = Number(montoInput.value);
+
+      if (!monto || monto <= 0) {
+        mensajeDiv.innerHTML = '<div class="alert alert-danger">Ingresa un monto válido mayor a 0.</div>';
+        return;
+      }
+
+      let saldo = Number(localStorage.getItem("saldo")) || 0;
+      saldo = saldo + monto;
+      localStorage.setItem("saldo", saldo);
+
+      let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+      movimientos.push({
+        tipo: "Depósito",
+        detalle: "Depósito realizado",
+        monto: monto,
+        fecha: new Date().toLocaleString("es-CL")
+      });
+      localStorage.setItem("movimientos", JSON.stringify(movimientos));
+
+      mensajeDiv.innerHTML = '<div class="alert alert-success">Depósito de $' + monto.toLocaleString("es-CL") + ' realizado con éxito.</div>';
+
+      montoInput.value = "";
+    });
+  </script>
+</body>
+</html>
